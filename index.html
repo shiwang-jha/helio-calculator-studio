@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark"><meta name="theme-color" content="#f5f3ec">
+  <meta name="description" content="An offline scientific calculator, function plotter, unit converter and exact base converter.">
+  <title>Helio · Calculator Studio</title><link rel="icon" href="helio.svg" type="image/svg+xml"><link rel="stylesheet" href="style.css">
+  <script defer src="math.js"></script><script defer src="studio.js"></script>
+</head>
+<body>
+<a class="skip" href="#workspace">Skip to workspace</a>
+<header class="mast"><div class="mast-in"><div class="lockup"><img src="helio.svg" width="40" height="40" alt=""><div><b>Helio<span>.</span></b><small>NUMBER INSTRUMENTS</small></div></div><div class="mast-actions"><span class="online"><i></i> Offline ready</span><details class="theme-picker" id="theme-picker">
+      <summary id="theme" class="theme-trigger"><i class="theme-swatch" id="current-swatch" aria-hidden="true"></i><span>Theme<span class="sr">: </span><b id="theme-name">System</b></span><svg class="theme-chevron" width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="m3 4.5 3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></summary>
+      <div class="theme-pop">
+        <div class="theme-pop-top"><strong>Appearance</strong><span>Applies instantly</span></div>
+        <fieldset class="theme-options"><legend class="sr">Color theme</legend>
+          <label class="theme-option" title="Follow your device light or dark mode" style="--swatch-bg:#f9f4e9;--swatch-screen:#202f2a;--swatch-accent:#65a28a">
+            <input type="radio" name="theme-choice" value="system" checked><span class="theme-chip"><i class="theme-swatch" aria-hidden="true"></i><span>System</span></span>
+          </label>
+          <label class="theme-option" title="Clear neutral surfaces and cobalt keys" style="--swatch-bg:#f6f8fb;--swatch-screen:#273d60;--swatch-accent:#365cd1">
+            <input type="radio" name="theme-choice" value="daylight"><span class="theme-chip"><i class="theme-swatch" aria-hidden="true"></i><span>Daylight</span></span>
+          </label>
+          <label class="theme-option" title="Low-glare charcoal with mint accents" style="--swatch-bg:#26372f;--swatch-screen:#102e25;--swatch-accent:#b3dcc0">
+            <input type="radio" name="theme-choice" value="dark"><span class="theme-chip"><i class="theme-swatch" aria-hidden="true"></i><span>Dark</span></span>
+          </label>
+          <label class="theme-option" title="Deep navy with bright aqua accents" style="--swatch-bg:#132e45;--swatch-screen:#091c34;--swatch-accent:#64e1ed">
+            <input type="radio" name="theme-choice" value="ocean"><span class="theme-chip"><i class="theme-swatch" aria-hidden="true"></i><span>Ocean</span></span>
+          </label>
+          <label class="theme-option" title="Soft sage and deep evergreen accents" style="--swatch-bg:#e9f2de;--swatch-screen:#234a32;--swatch-accent:#578448">
+            <input type="radio" name="theme-choice" value="forest"><span class="theme-chip"><i class="theme-swatch" aria-hidden="true"></i><span>Forest</span></span>
+          </label>
+          <label class="theme-option" title="Evening violet with orchid accents" style="--swatch-bg:#321f39;--swatch-screen:#281333;--swatch-accent:#f4aee4">
+            <input type="radio" name="theme-choice" value="plum"><span class="theme-chip"><i class="theme-swatch" aria-hidden="true"></i><span>Plum</span></span>
+          </label>
+          <label class="theme-option" title="Original cream, evergreen and terracotta" style="--swatch-bg:#f4f2eb;--swatch-screen:#164438;--swatch-accent:#b84b25">
+            <input type="radio" name="theme-choice" value="light"><span class="theme-chip"><i class="theme-swatch" aria-hidden="true"></i><span>Warm Paper</span></span>
+          </label>
+          <label class="theme-option" title="Black and cream with bright yellow focus" style="--swatch-bg:#050505;--swatch-screen:#292929;--swatch-accent:#ffe66d">
+            <input type="radio" name="theme-choice" value="contrast"><span class="theme-chip"><i class="theme-swatch" aria-hidden="true"></i><span>High Contrast</span></span>
+          </label>
+        </fieldset>
+      </div>
+    </details></div></div></header>
+<main id="workspace" tabindex="-1">
+  <div class="heading"><div><div class="eyebrow"><span class="rule"></span> THE INSTRUMENT DESK</div><h1>Calculator studio<span>.</span></h1></div><p>One desk for expressions, graphs<br class="wide"> and everyday conversions.</p></div>
+  <nav class="tabs" aria-label="Instruments">
+    <button data-view="calculate" aria-pressed="true"><span>01</span> Calculate</button><button data-view="graph" aria-pressed="false"><span>02</span> Graph</button><button data-view="convert" aria-pressed="false"><span>03</span> Convert</button><button data-view="bases" aria-pressed="false"><span>04</span> Bases</button>
+  </nav>
+  <div class="desk">
+    <section class="instrument" id="calculate" aria-label="Scientific calculator">
+      <div class="readout">
+        <div class="readout-top"><label class="micro" for="expression"><i class="lamp"></i> EXPRESSION</label><div class="angle"><button data-angle="DEG" aria-pressed="true">DEG</button><button data-angle="RAD" aria-pressed="false">RAD</button></div></div>
+        <input id="expression" class="expr" maxlength="512" placeholder="Type an expression…" spellcheck="false" autocomplete="off" aria-describedby="calc-note">
+        <output id="answer" for="expression">0</output><div id="calc-note" class="readout-note">Ready to calculate</div><span class="instrument-id">HL / 01</span>
+      </div>
+      <div class="memory-bar"><strong>MEM</strong><button data-mem="mc" title="Clear memory">MC</button><button data-mem="mr" title="Recall memory">MR</button><button data-mem="mp" title="Add current result to memory">M+</button><button data-mem="mm" title="Subtract current result from memory">M−</button><span id="memory-flag">Empty</span></div>
+      <div class="keyzone"><div><div class="keycap">SCIENTIFIC</div><div id="science" class="science"></div></div><div><div class="keycap">KEYPAD</div><div id="keypad" class="keypad"></div></div></div>
+      <details class="help"><summary>Keyboard &amp; expression guide</summary><p>Type in the expression field or use the keys. <kbd>Enter</kbd> evaluates, <kbd>Esc</kbd> clears the field. Use <code>^</code> for powers, <code>*</code> for multiplication, and <code>ans</code> for your last answer. Percentage means “divide by 100”: <code>80 × 15%</code> is 12.</p><p>More functions: <code>asin</code>, <code>acos</code>, <code>atan</code>, <code>abs</code>, <code>cbrt</code>, <code>exp</code>, <code>floor</code>, <code>ceil</code>, <code>min</code>, <code>max</code>, <code>avg</code>, <code>hypot</code>. Trig functions use the selected angle mode.</p></details>
+    </section>
+    <section class="instrument module" id="graph" hidden aria-label="Function plotter">
+      <div class="mod-top"><span class="eyebrow">FUNCTION PLOTTER</span><span class="tag">02 / GRAPH</span></div><h2>Trace a function.</h2><p class="muted">Explore a real-valued curve. Trigonometric functions here use radians.</p>
+      <label for="fn">Function of x</label><div class="field-row"><span class="prefix">f(x) =</span><input id="fn" value="sin(x)" maxlength="512" autocomplete="off" spellcheck="false"><button class="primary" id="plot">Plot</button></div>
+      <div class="graphbox"><canvas id="chart" width="640" height="300" role="img" aria-label="Function graph"></canvas></div>
+      <div class="dual"><label>x minimum<input id="xmin" type="number" value="-10" step="any"></label><label>x maximum<input id="xmax" type="number" value="10" step="any"></label></div><div class="trace"><label for="trace">Trace x</label><input type="range" id="trace" min="0" max="1000" value="500"><output id="trace-out"></output></div>
+      <p id="graph-note" class="field-note">Set the x range and choose Plot to redraw.</p>
+    </section>
+    <section class="instrument module" id="convert" hidden aria-label="Unit converter">
+      <div class="mod-top"><span class="eyebrow">UNIT CONVERTER</span><span class="tag">03 / UNITS</span></div><h2>Change the scale.</h2><p class="muted">Convert between units using fixed definitions, entirely offline.</p>
+      <label for="family">Measurement</label><select id="family"></select>
+      <div class="dual"><label>From<select id="from"></select></label><label>To<select id="to"></select></label></div>
+      <label for="quantity">Value</label><div class="field-row"><input id="quantity" value="1" inputmode="decimal"><button id="swap" class="quiet">Swap units</button></div>
+      <div class="panel-result"><span class="micro">CONVERTED VALUE</span><output id="converted"></output></div><p id="unit-note" class="field-note"></p>
+    </section>
+    <section class="instrument module" id="bases" hidden aria-label="Integer base converter">
+      <div class="mod-top"><span class="eyebrow">INTEGER CONVERTER</span><span class="tag">04 / BASES</span></div><h2>A different base.</h2><p class="muted">Compare integer representations without losing precision. Signed values use a leading minus, not two’s complement.</p>
+      <div class="base-input"><label>Input base<select id="radix"><option value="10">Decimal</option><option value="16">Hexadecimal</option><option value="2">Binary</option><option value="8">Octal</option></select></label><label>Integer<input id="integer" value="255" maxlength="160" spellcheck="false"></label></div>
+      <dl class="base-rows" id="base-rows"></dl><p class="field-note" id="base-note"></p>
+    </section>
+    <aside class="side"><section class="journal"><div class="side-title"><span class="eyebrow">YOUR WORK TAPE</span><i></i></div><div class="journal-head"><h2>History</h2><button class="link" id="clear-history">Clear</button></div><div id="history"></div></section>
+      <section class="examples"><div class="side-title"><span class="eyebrow">QUICK START</span></div><h2>Try a calculation</h2><div id="examples"></div></section></aside>
+  </div>
+  <footer><span><b>Helio.</b> Calculator studio</span><span>LOCAL FIRST <i></i> NO ACCOUNT</span></footer>
+</main><p id="announce" role="status" aria-live="polite" class="sr"></p>
+</body></html>
